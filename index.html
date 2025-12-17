@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>CSV → 画像</title>
+<style>
+  textarea {
+    width: 400px;
+    height: 150px;
+  }
+  canvas {
+    border: 1px solid #333;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h3>CSVを入力</h3>
+<textarea id="csvInput">
+名前,年齢,職業
+田中,30,エンジニア
+佐藤,25,デザイナー
+</textarea>
+<br>
+<button onclick="csvToImage()">画像にする</button>
+
+<br>
+<canvas id="canvas"></canvas>
+
+<script>
+function csvToImage() {
+  const csv = document.getElementById("csvInput").value.trim();
+  const rows = csv.split("\n").map(r => r.split(","));
+
+  const cellWidth = 120;
+  const cellHeight = 30;
+
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = cellWidth * rows[0].length;
+  canvas.height = cellHeight * rows.length;
+
+  ctx.font = "14px sans-serif";
+  ctx.textBaseline = "middle";
+
+  rows.forEach((row, y) => {
+    row.forEach((cell, x) => {
+      const px = x * cellWidth;
+      const py = y * cellHeight;
+
+      // 枠線
+      ctx.strokeRect(px, py, cellWidth, cellHeight);
+
+      // 文字
+      ctx.fillText(cell, px + 5, py + cellHeight / 2);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
